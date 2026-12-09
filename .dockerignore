@@ -1,0 +1,10 @@
+.env
+.venv/
+.git/
+.vscode/
+logs/
+plaid_API_reference/
+scripts/
+sql/
+__pycache__/
+*.json

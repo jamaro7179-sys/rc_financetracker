@@ -5,6 +5,7 @@ import datetime as dt
 import plaid
 from dotenv import load_dotenv
 from plaid.api import plaid_api
+from plaid.model.accounts_get_request import AccountsGetRequest
 from plaid.model.transactions_sync_request import TransactionsSyncRequest
 from google.cloud import bigquery
 
@@ -28,7 +29,8 @@ for token in os.environ["PLAID_ACCESS_TOKENS"].split(","):
             access_token=token.strip(), count=500, **kw)).to_dict(), default=str))
         txs += r["added"]
         cursor, more = r["next_cursor"], r["has_more"]
-    accounts += r["accounts"]
+    accounts += json.loads(json.dumps(api.accounts_get(
+        AccountsGetRequest(access_token=token.strip())).to_dict(), default=str))["accounts"]
 
 if not txs:
     raise SystemExit("No transactions yet; tables unchanged. Retry in a few minutes.")
