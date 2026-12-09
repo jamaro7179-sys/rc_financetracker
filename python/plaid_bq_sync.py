@@ -67,4 +67,6 @@ load("sync_log", [{
     "run_at": now, 
     "transactions_pulled": len(rows), 
     "status": "ok"}], "WRITE_APPEND")
+
+# How many transactions and accounts are there now
 print(f"{len(rows)} transactions, {len(accts)} accounts")
